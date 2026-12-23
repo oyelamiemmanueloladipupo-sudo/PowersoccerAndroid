@@ -1,0 +1,13 @@
+POWER SOCCER V22 — MATCHDAY RULES & MVP AWARD
+
+This package builds on V21. Included matchday systems: corner-kick and free-kick restart flow, aerial headers and bicycle kicks, player preferred-foot handling, offside checks with a visible defensive-line marker, and instant/highlight replay playback.
+
+New in V22:
+- End-of-match POWER SOCCER MVP award panel.
+- Match rating is calculated from recorded goals, team result, goalkeeper clean sheet and disciplinary events.
+- Award shows player, team, short reason and rating out of 10.
+
+Limitations stated honestly:
+- Assists, individual saves, tackles and chance-creation are not currently recorded in the match event model, so they are not included in the MVP calculation.
+- Real-world preferred-foot values use a small fallback list; player records can override via preferredFoot. Unknown players default to right-footed.
+- Full dependency-backed build and live gameplay require testing in the project environment.

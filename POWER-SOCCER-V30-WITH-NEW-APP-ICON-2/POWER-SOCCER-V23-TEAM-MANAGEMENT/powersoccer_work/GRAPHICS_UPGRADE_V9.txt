@@ -1,0 +1,12 @@
+POWER SOCCER — GRAPHICS / MATCH FEEL UPGRADE V9
+
+Changes in this pass:
+1. Pitch turf texture now uses finer directional fibre strokes and subtle localized wear variation. These details are drawn into the existing canvas texture, so they do not add thousands of Three.js scene objects.
+2. Ball ground friction is now time-step based rather than applying a fixed multiplier only on ground contact. Rolling resistance is therefore more consistent across different frame rates and the ball settles when it slows down.
+3. Kept the existing ball gravity, impact bounce threshold, pitch dimensions, goal rules, player controls, match phases, and game modes intact.
+
+Validation performed:
+- Source files were edited in the V8 project.
+- ZIP archive integrity and file listing were checked after packaging.
+- Static source checks verified the new turf and rolling-damping code are present.
+- Full TypeScript/Vite production build and in-browser gameplay test were not run because dependencies are not installed in this environment. Do not treat this as a production-certified build until `npm install` and `npm run build` succeed and the match is tested on a phone.

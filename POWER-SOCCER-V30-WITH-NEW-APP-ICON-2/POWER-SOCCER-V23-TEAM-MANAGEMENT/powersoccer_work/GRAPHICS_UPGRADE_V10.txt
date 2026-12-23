@@ -1,0 +1,31 @@
+POWER SOCCER V10 — SIGNATURE GOAL CELEBRATIONS & CINEMATIC CAMERA
+
+Changes in this release:
+- Added a dedicated Dybala-mask celebration animation style.
+- Assigned the new animation to Paulo Dybala in the AS Roma player data.
+- Added the celebration name to the match goal HUD label lookup.
+- Refined the goal-celebration camera into a smooth, slightly wider broadcast orbit so the scorer's pose remains visible.
+
+Existing player-specific celebrations retained:
+- Cristiano Ronaldo: SIUUU leap and landing.
+- Kylian Mbappe: crossed-arms pose.
+- Jude Bellingham: open-arms pose.
+- Lionel Messi: skyward pointing.
+- Neymar Jr. and Vinicius Jr.: samba-style dance.
+- Erling Haaland: meditation pose.
+- Mohamed Salah: bow/knee-slide pose.
+- Cole Palmer: cold celebration.
+- Lamine Yamal: crown gesture.
+- Heung-min Son: camera-frame gesture.
+- Antoine Griezmann: dance celebration.
+- Bukayo Saka and selected players: salute.
+- Viktor Gyokeres: mask-roar gesture.
+- Paulo Dybala: mask gesture.
+
+These are game animations inspired by publicly recognizable celebration gestures, not motion-captured reproductions. Availability and accuracy depend on the player roster data.
+
+Validation:
+- ZIP archive integrity checked after packaging.
+- Changed TypeScript/TSX files passed basic delimiter-balance checks.
+- Full TypeScript and production build were NOT completed: npm dependency installation timed out, and vite/client types are unavailable in this environment.
+- Original project assets, including previously empty image files, have not been regenerated in this pass.

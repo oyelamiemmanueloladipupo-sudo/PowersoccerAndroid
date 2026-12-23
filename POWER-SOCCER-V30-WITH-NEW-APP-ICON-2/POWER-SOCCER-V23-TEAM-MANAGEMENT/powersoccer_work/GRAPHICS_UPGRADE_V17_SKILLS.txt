@@ -1,0 +1,17 @@
+POWER SOCCER V17 — SKILL MOVES & AERIAL FINISHING
+
+New double-tap skill sequence (when the controlled player has possession):
+1. Step-over
+2. 360-degree roulette
+3. Ball roll
+4. Elastico
+5. Snake Bite (original in-game feint animation)
+6. Heel flick
+7. Drag-back
+8. Reverse elastico
+The sequence loops after the eighth move. Double-tap an open area of the match screen; avoid the joystick and action buttons.
+
+Aerial bicycle kick:
+When the ball is airborne and close to the controlled player, press and release SHOOT to attempt a bicycle kick. The move launches the ball toward the current movement/facing direction. A normal ground shot is unchanged when the ball is not airborne.
+
+Validation performed: changed TypeScript/TSX files passed TypeScript transpile syntax checks; ZIP integrity checked. Full project type-check, production build and live gameplay still require dependency installation and runtime testing.

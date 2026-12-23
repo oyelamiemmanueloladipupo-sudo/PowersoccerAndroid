@@ -1,0 +1,17 @@
+POWER SOCCER — GRAPHICS UPGRADE V7
+
+This pass builds on V6 and focuses on goalkeeper presentation, goal geometry and broadcast framing.
+
+Changes:
+- Added lightweight raised finger channels, a thumb detail and wrist reinforcement ring to goalkeeper gloves.
+- Increased the back-net mesh subdivision and applied a subtle bowed profile for more convincing net depth.
+- Refined the default broadcast camera to a slightly lower, tighter TV-style composition while retaining the full play area.
+- Preserved existing match logic, player data, formations, modes and controls.
+
+Validation:
+- ZIP archive integrity checked after packaging.
+- Source edits were applied to the V6 project.
+- A full production build has not been certified in this environment; install the project's dependencies and run `npm run lint` and `npm run build` before release.
+
+Known inherited project issue:
+- Several image assets and two component files in the supplied V6 archive are zero-byte files. They were not silently replaced because their intended contents and behaviour cannot be reconstructed safely from filenames alone. Those files may affect UI screens or build/runtime behaviour and should be restored from the original Google AI Studio export.

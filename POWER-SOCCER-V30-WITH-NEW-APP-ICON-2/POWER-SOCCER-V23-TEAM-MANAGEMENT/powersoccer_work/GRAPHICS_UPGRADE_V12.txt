@@ -1,0 +1,15 @@
+POWER SOCCER V12 — RESTORED ART ASSETS & PORTRAIT FALLBACKS
+
+- Replaced six zero-byte menu/stadium/card JPEG assets with valid original POWER SOCCER-themed stadium artwork, so those image URLs no longer point to empty files.
+- Removed zero-byte player-face JPEG placeholders from the portrait asset directory. PlayerPortrait now falls back to the existing procedural player-avatar renderer when a real portrait file is unavailable, rather than selecting a broken image URL.
+- Preserved non-empty portrait assets, player data, match logic, stadium systems, celebration styles and UI components.
+
+Validation:
+- Confirmed the replacement artwork files are valid JPEG images and non-empty.
+- Confirmed no zero-byte player-face placeholders remain.
+- ZIP integrity is checked after packaging.
+- A full dependency-backed Vite/TypeScript build and live gameplay test have not been run in this environment.
+
+Follow-up verification:
+- Removed one remaining zero-byte, unreferenced card_lewa_clean JPEG placeholder discovered during archive review. It was not included in the portrait glob and had no source-code references.
+- Confirmed all named JPG files under src/assets/images are now non-empty and readable as JPEGs.

@@ -1,0 +1,14 @@
+POWER SOCCER V13 — V12 ERROR CLEANUP
+
+- Replaced the two zero-byte intro image placeholders with original, scalable SVG artwork.
+- Updated IntroCinematic.tsx to load the new splash and title-screen assets.
+- Removed unused zero-byte AI Studio media-log placeholders.
+- Preserved the existing React/Three.js game code, data, player systems, match systems and celebrations.
+
+Validation:
+- Source references to the old empty intro PNGs: none.
+- Zero-byte project files: none expected after cleanup.
+- SVG XML parsing: checked separately.
+- ZIP archive integrity: checked separately.
+- TypeScript and Vite production build: only claim passed if dependencies install and commands complete successfully.
+- In-browser/mobile gameplay: requires a real runtime test.

@@ -1,0 +1,13 @@
+POWER SOCCER — GRAPHICS UPGRADE V3
+
+This pass builds on V2 and focuses on player and ball presentation:
+- Increased head mesh tessellation for smoother silhouettes at close camera distances.
+- Increased neck, collar and joint geometry detail to reduce faceting.
+- Refined skin material response for a softer, less plastic-looking finish.
+- Increased match-ball radius slightly (0.32 -> 0.335) and mesh resolution (48x36 -> 64x48).
+- Refined ball clearcoat and surface response while keeping the existing texture, roughness and bump maps.
+- Preserved existing gameplay systems, player data, controls, formations and match logic.
+
+Validation notes:
+- Source-level changes were reviewed for matching syntax and existing API usage.
+- A full production build is only considered verified if `npm run build` succeeds in an environment with dependencies installed.

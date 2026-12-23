@@ -1,0 +1,13 @@
+POWER SOCCER V14 — MOBILE CONTROL RELIABILITY
+
+Changes:
+- Added a lost-pointer-capture recovery path to the movement joystick so movement input is reset if the browser or operating system interrupts the pointer.
+- Added cancellation and lost-pointer-capture cleanup for the sprint control so sprint cannot remain stuck on after an interrupted touch.
+- Added lost-pointer-capture cleanup for the shoot control so a held shot is released cleanly when pointer capture is lost.
+- Added accessible labels to the movement, sprint and shoot controls.
+- Preserved the existing match simulation, player data, celebrations, menus and graphics.
+
+Validation:
+- Source-level patch assertions passed.
+- ZIP integrity checked after packaging.
+- Full TypeScript/Vite build and live device gameplay have not been run; verify these in the browser before release.

@@ -1,0 +1,15 @@
+POWER SOCCER V6 — STADIUM CROWD DETAIL PASS
+
+Changes in this pass:
+- Added a separate instanced head mesh for each crowd spectator to create a clearer human silhouette.
+- Matched spectator head colours to the existing crowd palette with a slightly darker tone.
+- Updated spectator heads alongside the existing crowd bounce animation.
+- Used InstancedMesh for the added detail so the crowd remains a low-draw-call feature.
+- Preserved the existing stadium API, match logic, player rig, and game modes.
+
+Validation:
+- Source patch applied to the V5 project.
+- Checked the changed crowd creation and animation blocks for matching instance counts and update calls.
+- Full application build is not claimed; dependencies are not installed in this environment.
+
+Note: This is a procedural crowd-detail improvement, not a replacement with photorealistic scanned human assets.

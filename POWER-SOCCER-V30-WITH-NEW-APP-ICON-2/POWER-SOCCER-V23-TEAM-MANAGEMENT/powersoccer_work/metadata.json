@@ -1,0 +1,10 @@
+{
+  "name": "Power Soccer",
+  "description": "3D football game developed by Emmanuel tech featuring Career Mode, Quick Match, 6 major leagues, World Cup & continental Nation Cups, transfers, training, stadiums, daily rewards, referee cards, injuries, and signature celebrations. V26 adds player-specific signature celebration mapping.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API",
+    "PLAYER_SIGNATURE_CELEBRATION_PROFILES"
+  ],
+  "version": "0.26.0"
+}

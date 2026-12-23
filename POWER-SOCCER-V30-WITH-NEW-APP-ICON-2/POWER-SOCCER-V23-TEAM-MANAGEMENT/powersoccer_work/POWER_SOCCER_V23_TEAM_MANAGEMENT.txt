@@ -1,0 +1,16 @@
+POWER SOCCER V23 - TEAM MANAGEMENT & TRAINING HUB
+
+Added:
+- Team Management screen accessible from the main menu.
+- Persistent captain selection from the career squad.
+- Persistent penalty, free-kick and corner taker selections.
+- Persistent preferred tactical approach: balanced, attacking or defensive.
+- Training Ground practice focus cards for penalties, free kicks and corners.
+- Training drill HUD displays the selected practice focus.
+- Main menu utility dock expanded and made responsive to include Team Setup.
+
+Important implementation notes:
+- Set-piece taker, captain and tactical approach choices are saved in the career save data.
+- Existing training simulation remains the current target-shooting drill; the focus label changes to identify the selected practice. Dedicated penalty placement, free-kick wall/curve and corner delivery mechanics require a later match-engine upgrade.
+- The selected captain/set-piece roles and attacking/defensive preset are stored and shown in Team Management, but have not yet been wired to the live match AI or set-piece player-selection logic.
+- Full production build and gameplay testing are not claimed. Validate with npm install, npm run build, then test on a phone.

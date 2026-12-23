@@ -1,0 +1,14 @@
+POWER SOCCER V19 — ADVANCED GOALKEEPER AI
+
+Changes in this version:
+- Goalkeepers estimate the ball's likely lateral crossing point using ball position and velocity.
+- Goalkeepers adjust their lateral positioning toward the predicted shot path.
+- Goalkeepers step farther off the goal line when an opposing ball carrier approaches the penalty area.
+- Dive decisions account for shot speed, ball height, predicted path and goalkeeper overall rating.
+- Close-range shots are slightly harder to save, while higher-rated goalkeepers receive a modest save-skill advantage.
+- Goalkeeper collection/reach range is expanded slightly for playable aerial saves.
+
+Validation notes:
+- Source change was applied to the existing goalkeeper simulation in MatchCanvas.tsx.
+- Static source checks and ZIP integrity are performed when packaging.
+- A complete dependency-backed production build and live gameplay test must still be run in the user's browser; they are not claimed as passed.

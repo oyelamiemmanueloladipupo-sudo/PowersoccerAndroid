@@ -1,0 +1,14 @@
+POWER SOCCER — GRAPHICS UPGRADE V4
+
+This pass focuses on consistent visual quality and mobile stability:
+- Added automatic low / balanced / high graphics tiers using software-renderer detection, device memory and CPU core count.
+- Tuned antialiasing, pixel ratio, shadow availability and tone-mapping exposure per tier.
+- Reduced unnecessary renderer buffers and retained depth rendering.
+- Improved stadium key-light shadow bias/radius to reduce acne and soften shadow edges.
+- Increased match-ball mesh tessellation while adjusting clearcoat to avoid an overly plastic appearance.
+- Kept gameplay, controls, squads, career data and match simulation untouched.
+
+Validation:
+- Source edits completed against V3.
+- A production build must be run with the project's dependencies installed (`npm run build`).
+- Graphics appearance and frame rate should be checked on an actual Android device; tier selection is an estimate, not a benchmark.

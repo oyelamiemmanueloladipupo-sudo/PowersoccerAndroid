@@ -1,0 +1,15 @@
+POWER SOCCER — GRAPHICS UPGRADE V5
+
+Focus: footballer kit and boot finishing details.
+
+Changes:
+- Added subtle double-stitched side seams and shoulder construction lines to the generated jersey texture.
+- Added low-profile instep lace bars to each football boot, using a restrained contrasting material.
+- Reused shared lace geometry to avoid creating extra geometry for every lace on every player.
+- Added lace material cleanup to PlayerRig.dispose().
+- Preserved the existing player rig, animations, match logic, controls, player data, and game modes.
+
+Validation:
+- ZIP archive integrity checked after packaging.
+- Source edits checked for expected insertion points.
+- A full production build has not been claimed; dependencies/build tooling must be installed and run in a supported environment before release.

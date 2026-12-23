@@ -1,0 +1,19 @@
+POWER SOCCER — GRAPHICS / STABILITY UPGRADE V8
+
+Changes in this pass:
+1. Restored the three zero-byte TypeScript modules required by existing imports:
+   - src/components/GameShell.tsx
+   - src/components/ErrorBoundary.tsx
+   - src/game/playerPortraits.ts
+2. Added a reusable responsive game shell with back navigation, title/subtitle, coin display, optional stadium backdrop, and mobile-friendly scrolling.
+3. Added a React error boundary with a reload recovery screen.
+4. Added automatic player portrait lookup for the existing card_*_face_*.jpg assets, with graceful fallback to PlayerCard's built-in SVG avatar when no portrait is found.
+5. Refined the goalkeeper dive pose with directional reach, airborne body tilt, and a subtle held-pose motion cycle.
+
+Validation:
+- ZIP integrity is checked after packaging.
+- Static TypeScript check was attempted but could not run to completion because dependencies are not installed and npm installation timed out. The global TypeScript compiler reports the missing vite/client type package; this is an environment/dependency limitation, not a verified clean build.
+- A full Vite production build and in-browser match test remain outstanding.
+- The source archive contains zero-byte JPG assets. These are pre-existing and may still appear blank until replaced with actual image files.
+
+Do not treat this package as a production-certified build until dependencies install and `npm run build` succeeds.

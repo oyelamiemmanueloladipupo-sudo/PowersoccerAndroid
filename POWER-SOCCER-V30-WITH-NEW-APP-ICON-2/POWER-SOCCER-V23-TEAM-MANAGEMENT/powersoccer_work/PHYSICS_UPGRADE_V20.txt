@@ -1,0 +1,13 @@
+POWER SOCCER V20 - REALISTIC FOOTBALL PHYSICS
+
+Changes in this version:
+- Added soft player-to-player body collision separation to reduce visible overlap.
+- Added a gentle momentum response when players make contact.
+- Reduced horizontal ball energy slightly on turf impact for more natural bounce settling.
+- Preserved existing player movement, skill moves, bicycle kicks, shooting techniques,
+  goalkeeper logic, match rules, and celebrations.
+
+Verification:
+- Source patch applied to MatchCanvas.tsx.
+- Full TypeScript/Vite build and live gameplay still need to be run in an environment
+  with the project's dependencies installed.

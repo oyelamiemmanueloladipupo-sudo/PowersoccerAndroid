@@ -1,0 +1,16 @@
+POWER SOCCER - GRAPHICS UPGRADE (Option 3)
+
+Changes made:
+- Refined WebGL renderer quality settings with adaptive pixel-ratio caps for mobile, desktop and low-power devices.
+- Retained ACES filmic tone mapping and adjusted exposure for more balanced stadium highlights.
+- Increased match football geometry detail and made the visible ball slightly larger (0.32 radius), with a proportionally larger contact shadow.
+- Improved desktop shadow-map resolution to 2048 on capable desktop hardware while retaining a lighter 1024 setting on mobile/less capable devices.
+
+Existing game modes, player data, match logic, stadium systems and UI source files were preserved.
+
+Important:
+- This is a visual-quality pass on the existing Three.js game, not a full console-grade asset replacement.
+- The current player rigs are procedural models. Truly eFootball-level likenesses and motion-captured animations require licensed/high-quality external 3D assets and animation clips.
+- Dependency installation timed out in this environment, so a full Vite production build could not be verified here. Test the ZIP in Google AI Studio or on a development environment before publishing.
+- Added height-aware ball contact shadow behavior: the shadow widens and fades as the ball rises, improving visual depth during lofted passes and shots.
+- Validation: source-level TypeScript transpilation was checked. A full dependency-backed Vite build could not run because npm registry access timed out and required packages were not cached locally.

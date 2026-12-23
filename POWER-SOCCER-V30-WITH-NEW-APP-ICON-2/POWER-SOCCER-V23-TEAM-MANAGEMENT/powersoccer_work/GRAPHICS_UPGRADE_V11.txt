@@ -1,0 +1,7 @@
+POWER SOCCER V11 — PLAYER ROSTER & SIGNATURE CELEBRATIONS
+
+Added 24 superstar entries to SPECIAL_PLAYERS / transfer pool: Bukayo Saka, Jamal Musiala, Florian Wirtz, Declan Rice, Martin Odegaard, Virgil van Dijk, Trent Alexander-Arnold, Alejandro Garnacho, Marcus Rashford, Jack Grealish, Victor Osimhen, Khvicha Kvaratskhelia, Ousmane Dembele and Raphinha, Bruno Fernandes, Eduardo Camavinga, Gavi, Rafael Leão, Federico Chiesa, Enzo Fernández, Dani Olmo, Sadio Mané, João Félix and Ángel Di María.
+
+Added six animation styles: ear_cup, finger_lips, heart_hands, phone_call, shrug and arms_wide. Each style has a dedicated procedural pose in playerRig.ts and a match HUD label. Existing player IDs, club rosters, match logic and existing celebration styles were left intact.
+
+These are original in-game procedural animations inspired by familiar football celebration gestures; they are not motion-captured reproductions.

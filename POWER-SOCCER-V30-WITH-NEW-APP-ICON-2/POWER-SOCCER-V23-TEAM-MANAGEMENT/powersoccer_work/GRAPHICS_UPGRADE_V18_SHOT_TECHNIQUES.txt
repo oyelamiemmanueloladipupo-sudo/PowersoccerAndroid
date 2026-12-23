@@ -1,0 +1,13 @@
+POWER SOCCER V18 — ADVANCED SHOT TECHNIQUES
+
+Added a mobile shot-technique selector beside the match action buttons. Tap it to cycle:
+POWER → FINESSE → TRIVELA → KNUCKLE.
+
+POWER: existing direct shot behaviour.
+FINESSE: slightly reduced pace with a controlled, gentle bend.
+TRIVELA: stronger outside-foot-style lateral bend.
+KNUCKLE: faster shot with a subtle alternating lateral wobble during flight.
+
+The selected technique is applied to normal shots and set-piece shots that use the shared kick routine. Passes and lobs retain their existing behaviour. Bicycle-kick handling remains separate and unchanged.
+
+Verification note: source-level TypeScript transpilation and ZIP integrity are checked. Full dependency-based typecheck, Vite production build, and live gameplay still need to be run in the user's environment.

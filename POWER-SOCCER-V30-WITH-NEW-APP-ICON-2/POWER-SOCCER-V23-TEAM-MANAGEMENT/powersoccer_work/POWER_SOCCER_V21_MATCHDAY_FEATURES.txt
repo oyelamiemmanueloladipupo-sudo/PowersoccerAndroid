@@ -1,0 +1,17 @@
+POWER SOCCER V21 — MATCHDAY FEATURES
+
+Included in this update:
+- Aerial finishing now distinguishes lower airborne balls (header animation and a flatter redirect) from higher balls (overhead bicycle kick).
+- Player records support preferredFoot: 'left' | 'right' | 'both'. Existing player records remain compatible; well-known names have a conservative footedness fallback and unknown players default to right-footed unless their data specifies otherwise.
+- Finesse/trivela shot bend now incorporates the shooter's preferred-foot side.
+- Offside review now briefly draws a yellow defensive-line marker across the pitch at the second-last-defender reference position when an offside is called.
+- Existing corner-kick award logic and restart, free-kick restart flow, replay recorder and replay playback are retained.
+
+Controls / match flow:
+- Use the existing SHOOT control when an airborne ball is within striking range. Lower aerial balls trigger a header; higher aerial balls trigger a bicycle kick.
+- Corner kicks and free kicks are awarded by the existing match restart logic. Use PASS/LOB/SHOOT controls during the restart as normal.
+- Offside calls show a temporary yellow line for approximately 2.6 seconds, then play resumes with an indirect free kick.
+
+Verification:
+- ZIP integrity and source-level checks are performed separately.
+- Full dependency-backed TypeScript build and live gameplay are not certified unless explicitly reported as passed.

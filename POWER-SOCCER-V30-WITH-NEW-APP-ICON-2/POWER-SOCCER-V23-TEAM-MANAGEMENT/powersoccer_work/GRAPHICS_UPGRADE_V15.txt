@@ -1,0 +1,13 @@
+POWER SOCCER V15 — PLAYER MOVEMENT & DRIBBLING FEEL
+
+Changes:
+- Added player dribbling-rating influence to controlled ball-carrying speed.
+- Added a small sprint-with-ball pace adjustment to make carrying and sprinting feel distinct.
+- Smoothed acceleration response while carrying the ball without changing off-ball movement response.
+- Added a speed-responsive ball lead in front of the carrier, keeping the ball slightly farther ahead during faster runs.
+- Preserved existing controls, passing, shooting, tackling, AI, player data, celebrations, stadiums and match systems.
+
+Validation:
+- Source patch assertions passed.
+- ZIP integrity checked after packaging.
+- Full TypeScript/Vite production build and live device gameplay have not been run; test in the browser before release.
