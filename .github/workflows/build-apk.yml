@@ -30,6 +30,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work/package-lock.json
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -37,121 +39,87 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platform-tools
-            platforms;android-36
-            build-tools;36.0.0
-          accept-android-sdk-licenses: true
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Verify project files
+        run: |
+          test -f package.json || {
+            echo "package.json missing"
+            exit 1
+          }
+
+          test -f capacitor.config.ts -o -f capacitor.config.json -o -f capacitor.config.js || {
+            echo "Capacitor configuration missing"
+            exit 1
+          }
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci
 
-      - name: Build Power Soccer web game
+      - name: Build web game
         run: npm run build
 
-      - name: Check Capacitor configuration
-        run: |
-          if [ ! -f capacitor.config.ts ] && [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.js ]; then
-            echo "Capacitor configuration not found!"
-            exit 1
-          fi
-
-      - name: Create Android project if missing
+      - name: Verify Android project
         run: |
           if [ ! -d android ]; then
             npx cap add android
           fi
 
-      - name: Sync Capacitor Android project
+      - name: Sync Android project
         run: npx cap sync android
 
-      - name: Install Power Soccer app icons
-        shell: bash
+      - name: Install launcher icons
         run: |
-          if [ -d resources/android/res ]; then
-            mkdir -p android/app/src/main/res
-            cp -R resources/android/res/. android/app/src/main/res/
-            echo "Android icon resources installed."
-          else
-            echo "Android icon resources not found."
-            exit 1
-          fi
+          test -d resources/android/res
+          mkdir -p android/app/src/main/res
+          cp -R resources/android/res/. android/app/src/main/res/
 
-      - name: Configure app icon and landscape orientation
+      - name: Configure Android manifest
         shell: bash
         run: |
-          python3 - <<'PYTHON'
+          python3 - <<'PY'
           from pathlib import Path
           import re
 
-          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          if not p.exists():
+              raise SystemExit("AndroidManifest.xml missing")
 
-          if not manifest.exists():
-              raise SystemExit("AndroidManifest.xml not found")
+          s = p.read_text()
 
-          xml = manifest.read_text(encoding="utf-8")
+          def app(m):
+              a = re.sub(r'\s+android:(?:icon|roundIcon)="[^"]*"', '', m.group(1))
+              return '<application' + a + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">'
 
-          def update_application(match):
-              attrs = re.sub(
-                  r'\s+android:(?:icon|roundIcon)="[^"]*"',
-                  '',
-                  match.group(1)
-              )
-              return (
-                  '<application'
-                  + attrs
-                  + ' android:icon="@mipmap/ic_launcher"'
-                  + ' android:roundIcon="@mipmap/ic_launcher_round">'
-              )
+          s, n = re.subn(r'<application\b([^>]*)>', app, s, count=1)
+          if n != 1:
+              raise SystemExit("Application tag not found")
 
-          xml, count = re.subn(
-              r'<application\b([^>]*)>',
-              update_application,
-              xml,
-              count=1
-          )
+          pattern = r'(<activity\b(?=[^>]*android:name="[^"]*MainActivity")[^>]*)(>)'
 
-          if count != 1:
-              raise SystemExit("Application tag not found.")
+          def activity(m):
+              a = re.sub(r'\s+android:screenOrientation="[^"]*"', '', m.group(1))
+              return a + ' android:screenOrientation="landscape"' + m.group(2)
 
-          pattern = (
-              r'(<activity\b(?=[^>]*android:name="[^"]*MainActivity")'
-              r'[^>]*)(>)'
-          )
+          s, n = re.subn(pattern, activity, s, count=1, flags=re.S)
+          if n != 1:
+              raise SystemExit("MainActivity not found")
 
-          def update_activity(match):
-              attrs = re.sub(
-                  r'\s+android:screenOrientation="[^"]*"',
-                  '',
-                  match.group(1)
-              )
-              return attrs + ' android:screenOrientation="landscape"' + match.group(2)
+          p.write_text(s)
+          print("Manifest configured")
+          PY
 
-          xml, count = re.subn(
-              pattern,
-              update_activity,
-              xml,
-              count=1,
-              flags=re.DOTALL
-          )
-
-          if count != 1:
-              raise SystemExit("MainActivity not found.")
-
-          manifest.write_text(xml, encoding="utf-8")
-          print("Launcher icon and landscape orientation configured.")
-          PYTHON
-
-      - name: Build Android APK
+      - name: Build APK
         working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
-      - name: Upload Power Soccer APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Power-Soccer-APK
