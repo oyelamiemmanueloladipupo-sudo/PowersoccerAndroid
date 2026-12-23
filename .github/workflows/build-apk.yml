@@ -33,10 +33,9 @@ jobs:
       - name: Verify project folder
         working-directory: POWER-SOCCER-V30-WITH-NEW-APP-ICON-2/POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
         run: |
-          echo "Checking Power Soccer project..."
           test -f package.json
           test -f capacitor.config.ts
-          echo "Project folder found successfully."
+          echo "Power Soccer project found."
 
       - name: Install dependencies
         working-directory: POWER-SOCCER-V30-WITH-NEW-APP-ICON-2/POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
@@ -48,8 +47,24 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+
+          SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" \
+            -type f -name sdkmanager 2>/dev/null | sort -V | tail -n 1)"
+
+          if [ -z "$SDKMANAGER" ]; then
+            echo "ERROR: Android SDK manager was not found."
+            exit 1
+          fi
+
+          echo "Using SDK manager: $SDKMANAGER"
+
+          yes | "$SDKMANAGER" --licenses || true
+
+          "$SDKMANAGER" --install \
+            "platform-tools" \
+            "platforms;android-36" \
+            "build-tools;36.0.0"
 
       - name: Prepare Android project
         working-directory: POWER-SOCCER-V30-WITH-NEW-APP-ICON-2/POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
@@ -65,9 +80,9 @@ jobs:
         run: |
           if [ -d resources/android/res ]; then
             cp -R resources/android/res/. android/app/src/main/res/
-            echo "Custom Android icons copied."
+            echo "Custom icons copied."
           else
-            echo "No resources/android/res folder found. Keeping generated icons."
+            echo "Custom Android icons folder not found."
           fi
 
       - name: Build Android APK
