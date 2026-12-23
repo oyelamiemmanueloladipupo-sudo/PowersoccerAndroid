@@ -6,21 +6,11 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work/**'
-      - '.github/workflows/build-apk.yml'
-
-permissions:
-  contents: read
 
 jobs:
   build:
-    name: Build Power Soccer APK
+    name: Build Android APK
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
 
     steps:
       - name: Checkout repository
@@ -30,88 +20,58 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work/package-lock.json
 
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: 21
 
-      - name: Install Android SDK packages
-        shell: bash
-        run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
-
-      - name: Verify project files
+      - name: Locate project
+        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
         run: |
           test -f package.json || {
-            echo "package.json missing"
-            exit 1
-          }
-
-          test -f capacitor.config.ts -o -f capacitor.config.json -o -f capacitor.config.js || {
-            echo "Capacitor configuration missing"
+            echo "ERROR: package.json not found"
             exit 1
           }
 
       - name: Install dependencies
-        run: npm ci
+        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
+        run: npm install
 
-      - name: Build web game
+      - name: Build web application
+        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
         run: npm run build
 
-      - name: Verify Android project
+      - name: Check Capacitor configuration
+        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
+        run: |
+          if [ ! -f capacitor.config.ts ] && \
+             [ ! -f capacitor.config.json ] && \
+             [ ! -f capacitor.config.js ]; then
+            echo "ERROR: Capacitor configuration not found."
+            exit 1
+          fi
+
+      - name: Prepare Android project
+        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
         run: |
           if [ ! -d android ]; then
             npx cap add android
           fi
+          npx cap sync android
 
-      - name: Sync Android project
-        run: npx cap sync android
-
-      - name: Install launcher icons
+      - name: Install Android SDK packages
         run: |
-          test -d resources/android/res
-          mkdir -p android/app/src/main/res
-          cp -R resources/android/res/. android/app/src/main/res/
+          yes | sdkmanager --licenses || true
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Configure Android manifest
-        shell: bash
+      - name: Copy app icons
+        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import re
-
-          p = Path("android/app/src/main/AndroidManifest.xml")
-          if not p.exists():
-              raise SystemExit("AndroidManifest.xml missing")
-
-          s = p.read_text()
-
-          def app(m):
-              a = re.sub(r'\s+android:(?:icon|roundIcon)="[^"]*"', '', m.group(1))
-              return '<application' + a + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">'
-
-          s, n = re.subn(r'<application\b([^>]*)>', app, s, count=1)
-          if n != 1:
-              raise SystemExit("Application tag not found")
-
-          pattern = r'(<activity\b(?=[^>]*android:name="[^"]*MainActivity")[^>]*)(>)'
-
-          def activity(m):
-              a = re.sub(r'\s+android:screenOrientation="[^"]*"', '', m.group(1))
-              return a + ' android:screenOrientation="landscape"' + m.group(2)
-
-          s, n = re.subn(pattern, activity, s, count=1, flags=re.S)
-          if n != 1:
-              raise SystemExit("MainActivity not found")
-
-          p.write_text(s)
-          print("Manifest configured")
-          PY
+          if [ -d resources/android/res ]; then
+            cp -R resources/android/res/. android/app/src/main/res/
+          fi
 
       - name: Build APK
         working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work/android
@@ -119,10 +79,9 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Upload Power Soccer APK
         uses: actions/upload-artifact@v4
         with:
           name: Power-Soccer-APK
           path: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
