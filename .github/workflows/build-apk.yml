@@ -7,9 +7,12 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
-    name: Build Android APK
+    name: Build Power Soccer Android APK
     runs-on: ubuntu-latest
 
     steps:
@@ -27,54 +30,48 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Locate project
-        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
+      - name: Verify project folder
+        working-directory: POWER-SOCCER-V30-WITH-NEW-APP-ICON-2/POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
         run: |
-          test -f package.json || {
-            echo "ERROR: package.json not found"
-            exit 1
-          }
+          echo "Checking Power Soccer project..."
+          test -f package.json
+          test -f capacitor.config.ts
+          echo "Project folder found successfully."
 
       - name: Install dependencies
-        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
-        run: npm install
+        working-directory: POWER-SOCCER-V30-WITH-NEW-APP-ICON-2/POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
+        run: npm install --no-audit --no-fund
 
       - name: Build web application
-        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
+        working-directory: POWER-SOCCER-V30-WITH-NEW-APP-ICON-2/POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
         run: npm run build
-
-      - name: Check Capacitor configuration
-        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
-        run: |
-          if [ ! -f capacitor.config.ts ] && \
-             [ ! -f capacitor.config.json ] && \
-             [ ! -f capacitor.config.js ]; then
-            echo "ERROR: Capacitor configuration not found."
-            exit 1
-          fi
-
-      - name: Prepare Android project
-        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
-        run: |
-          if [ ! -d android ]; then
-            npx cap add android
-          fi
-          npx cap sync android
 
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses || true
           sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Copy app icons
-        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
+      - name: Prepare Android project
+        working-directory: POWER-SOCCER-V30-WITH-NEW-APP-ICON-2/POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+
+          npx cap sync android
+
+      - name: Copy custom Android icons
+        working-directory: POWER-SOCCER-V30-WITH-NEW-APP-ICON-2/POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
         run: |
           if [ -d resources/android/res ]; then
             cp -R resources/android/res/. android/app/src/main/res/
+            echo "Custom Android icons copied."
+          else
+            echo "No resources/android/res folder found. Keeping generated icons."
           fi
 
-      - name: Build APK
-        working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work/android
+      - name: Build Android APK
+        working-directory: POWER-SOCCER-V30-WITH-NEW-APP-ICON-2/POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work/android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
@@ -83,5 +80,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Power-Soccer-APK
-          path: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work/android/app/build/outputs/apk/debug/app-debug.apk
+          path: POWER-SOCCER-V30-WITH-NEW-APP-ICON-2/POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
