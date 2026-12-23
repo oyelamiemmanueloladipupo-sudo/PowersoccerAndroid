@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   build:
-    name: Build Android APK
+    name: Build Power Soccer APK
     runs-on: ubuntu-latest
 
     defaults:
@@ -40,7 +40,10 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools, platforms;android-36, build-tools;36.0.0'
+          packages: |
+            platform-tools
+            platforms;android-36
+            build-tools;36.0.0
           accept-android-sdk-licenses: true
 
       - name: Install dependencies
@@ -48,6 +51,13 @@ jobs:
 
       - name: Build Power Soccer web game
         run: npm run build
+
+      - name: Check Capacitor configuration
+        run: |
+          if [ ! -f capacitor.config.ts ] && [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.js ]; then
+            echo "Capacitor configuration not found!"
+            exit 1
+          fi
 
       - name: Create Android project if missing
         run: |
@@ -61,13 +71,14 @@ jobs:
       - name: Install Power Soccer app icons
         shell: bash
         run: |
-          test -d resources/android/res || {
-            echo "Android icon resources are missing!"
+          if [ -d resources/android/res ]; then
+            mkdir -p android/app/src/main/res
+            cp -R resources/android/res/. android/app/src/main/res/
+            echo "Android icon resources installed."
+          else
+            echo "Android icon resources not found."
             exit 1
-          }
-
-          mkdir -p android/app/src/main/res
-          cp -R resources/android/res/. android/app/src/main/res/
+          fi
 
       - name: Configure app icon and landscape orientation
         shell: bash
@@ -83,15 +94,11 @@ jobs:
 
           xml = manifest.read_text(encoding="utf-8")
 
-          # Configure the new launcher icon.
-          pattern = r'<application\b([^>]*)>'
-
           def update_application(match):
-              attrs = match.group(1)
               attrs = re.sub(
                   r'\s+android:(?:icon|roundIcon)="[^"]*"',
                   '',
-                  attrs
+                  match.group(1)
               )
               return (
                   '<application'
@@ -101,17 +108,16 @@ jobs:
               )
 
           xml, count = re.subn(
-              pattern,
+              r'<application\b([^>]*)>',
               update_application,
               xml,
               count=1
           )
 
           if count != 1:
-              raise SystemExit("Could not configure launcher icon")
+              raise SystemExit("Application tag not found.")
 
-          # Force landscape orientation.
-          activity_pattern = (
+          pattern = (
               r'(<activity\b(?=[^>]*android:name="[^"]*MainActivity")'
               r'[^>]*)(>)'
           )
@@ -125,7 +131,7 @@ jobs:
               return attrs + ' android:screenOrientation="landscape"' + match.group(2)
 
           xml, count = re.subn(
-              activity_pattern,
+              pattern,
               update_activity,
               xml,
               count=1,
@@ -133,15 +139,13 @@ jobs:
           )
 
           if count != 1:
-              raise SystemExit("Could not configure landscape orientation")
+              raise SystemExit("MainActivity not found.")
 
           manifest.write_text(xml, encoding="utf-8")
-
-          print("Power Soccer icon configured successfully.")
-          print("Landscape orientation configured successfully.")
+          print("Launcher icon and landscape orientation configured.")
           PYTHON
 
-      - name: Build Power Soccer APK
+      - name: Build Android APK
         working-directory: POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work/android
         run: |
           chmod +x gradlew
