@@ -22,7 +22,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -30,12 +30,14 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Verify project folder
+      - name: Verify project
         working-directory: POWER-SOCCER-V30-WITH-NEW-APP-ICON-2/POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
         run: |
+          node --version
+          npm --version
           test -f package.json
           test -f capacitor.config.ts
-          echo "Power Soccer project found."
+          echo "Project verified."
 
       - name: Install dependencies
         working-directory: POWER-SOCCER-V30-WITH-NEW-APP-ICON-2/POWER-SOCCER-V23-TEAM-MANAGEMENT/powersoccer_work
@@ -53,11 +55,9 @@ jobs:
             -type f -name sdkmanager 2>/dev/null | sort -V | tail -n 1)"
 
           if [ -z "$SDKMANAGER" ]; then
-            echo "ERROR: Android SDK manager was not found."
+            echo "ERROR: sdkmanager not found."
             exit 1
           fi
-
-          echo "Using SDK manager: $SDKMANAGER"
 
           yes | "$SDKMANAGER" --licenses || true
 
@@ -82,7 +82,7 @@ jobs:
             cp -R resources/android/res/. android/app/src/main/res/
             echo "Custom icons copied."
           else
-            echo "Custom Android icons folder not found."
+            echo "Custom icons folder not found."
           fi
 
       - name: Build Android APK
